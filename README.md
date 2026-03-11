@@ -5,13 +5,15 @@ Zero-code OpenTelemetry instrumentation for Java Spring Boot apps on Kubernetes.
 ## Architecture
 
 ```
-curl → Consumer (SB2/JDK8/WebFlux WebClient) ──HTTP──→ Provider (SB3/JDK21)
-              │                                              │
-         OTel Agent                                     OTel Agent
-              │                                              │
-         OTel Collector ← ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┘
-              │
-         Jaeger UI (traces visualization)
+curl ──→ Consumer (SB2/JDK8) ──WebClient──→ Provider (SB3/JDK21)
+               │                                    │
+          OTel Agent                            OTel Agent
+               │                                    │
+               ▼                                    ▼
+             OTel Collector ◄───────────────────────┘
+               │
+               ▼
+           Jaeger UI
 ```
 
 **Consumer** (Spring Boot 2 / JDK 8) calls **Provider** (Spring Boot 3 / JDK 21) via WebFlux `WebClient`. Both services are instrumented with the OTel Java Agent — zero application code changes required.
